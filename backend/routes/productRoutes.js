@@ -1,0 +1,11 @@
+const router = require('express').Router();
+const { getProducts, getProductBySlug, createProduct, updateProduct, deleteProduct, addReview, getCategories } = require('../controllers/productController');
+const { protect, adminOnly } = require('../middleware/authMiddleware');
+router.get('/categories', getCategories);
+router.get('/', getProducts);
+router.get('/:slug', getProductBySlug);
+router.post('/', protect, adminOnly, createProduct);
+router.put('/:id', protect, adminOnly, updateProduct);
+router.delete('/:id', protect, adminOnly, deleteProduct);
+router.post('/:id/reviews', protect, addReview);
+module.exports = router;
